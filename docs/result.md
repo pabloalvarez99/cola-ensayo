@@ -1,1 +1,1 @@
-An invented result.
+The invented result, revised.
