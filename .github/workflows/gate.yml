@@ -1,0 +1,21 @@
+name: gate
+on:
+  push:
+    branches: [main, 'cola/**']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci.sh
+  # Always runs. GitHub counts a skipped job as green, so this one says out loud that the others succeeded.
+  gate:
+    needs: [tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.tests.result }}" = success
